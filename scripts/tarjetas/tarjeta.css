@@ -1,0 +1,119 @@
+/* ESTILO DE LA TARJETA (diseño de pasaporte-haiku). Mismo lenguaje que el boleto de Pagos: cabecera lima con texto
+   morado, cuerpo blanco, muescas a los lados a la altura de la línea punteada. Pensado para impresora de oficina:
+   nada a sangre (la tarjeta queda a más de 10 mm del borde de la hoja), textos oscuros para que se lean en blanco y negro. */
+.tarjeta {
+  --ticket: #ffffff;
+  --on-ticket: #1a0040;
+  --ticket-muted: #4f3d75; /* oscuro a propósito: contraste suficiente también en blanco y negro */
+  --ticket-head: #b9ff00;
+  --on-ticket-head: #1a0040;
+  --n: 62%;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 5mm;
+  background: var(--ticket);
+  color: var(--on-ticket);
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* Muescas de los lados a la altura de la línea punteada */
+  -webkit-mask:
+    radial-gradient(circle 3mm at 0 var(--n), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 3mm at 100% var(--n), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 3mm at 0 var(--n), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 3mm at 100% var(--n), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.tarjeta-cabeza {
+  display: flex;
+  align-items: center;
+  height: 24mm;
+  padding: 0 6mm;
+  background: var(--ticket-head);
+  color: var(--on-ticket-head);
+}
+
+.tarjeta-titulo {
+  margin: 0;
+  font-size: 8mm;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.tarjeta-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5mm;
+  padding: 4mm 6mm 2mm;
+  text-align: center;
+}
+
+.tarjeta-etiqueta {
+  margin: 0;
+  font-size: 4mm;
+  font-weight: 600;
+  color: var(--ticket-muted);
+}
+
+/* El ID es lo más grande de la tarjeta: se lee de lejos y no se parte en dos líneas. */
+.tarjeta-id {
+  margin: 0;
+  font-size: 9.5mm;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* QR con su zona blanca alrededor (el SVG trae dos módulos de margen). 44 mm, por encima del mínimo de 3 cm. */
+.tarjeta-qr {
+  width: 44mm;
+  height: 44mm;
+  flex: 0 0 44mm;
+  background: #fff;
+}
+
+.tarjeta-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tarjeta-llamado {
+  margin: 0;
+  font-size: 4.2mm;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tarjeta-enlace {
+  font-size: 3.8mm;
+  font-weight: 600;
+  color: var(--on-ticket);
+  text-decoration: underline;
+  text-underline-offset: 0.6mm;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-corte {
+  border-top: 0.5mm dashed var(--ticket-muted);
+  margin: 0 5mm;
+}
+
+.tarjeta-pie {
+  margin: 0;
+  padding: 3mm 6mm 4mm;
+  font-size: 3.2mm;
+  line-height: 1.3;
+  color: var(--ticket-muted);
+  text-align: center;
+}

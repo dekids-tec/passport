@@ -1,0 +1,18 @@
+# Lo que `npx vercel --prod` NO debe subir.
+.env
+.env.*
+!.env.example
+.next
+node_modules
+tsconfig.tsbuildinfo
+scripts/tarjetas.txt
+scripts/*.pdf
+scripts/*.sql
+scripts/flow-db.ts
+scripts/flow-survey.ts
+AGENTS.md
+CLAUDE.md
+.claude
+.codex
+.cursor
+.mcp.json

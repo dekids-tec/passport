@@ -1,0 +1,78 @@
+/* Pantalla de proyector. Base: una columna centrada (también la usa EventMessage). */
+.main {
+  display: grid;
+  gap: var(--space-8);
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: 100dvh;
+  padding: var(--space-8) var(--space-4);
+  border: 0.75rem solid transparent;
+  background: var(--night);
+}
+
+/* Ancho grande: información a la izquierda, QR a la derecha. */
+.split {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: stretch;
+  text-align: left;
+}
+
+.info {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: inherit;
+}
+
+.deki {
+  width: min(30vh, 18rem);
+  aspect-ratio: 1;
+}
+
+.info h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--accent);
+}
+
+.session {
+  font-family: var(--headline);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+}
+
+.when {
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  color: var(--color-muted);
+}
+
+.call {
+  font-family: var(--headline);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+}
+
+/* El QR ocupa al menos el 40 % del alto de la pantalla, con margen blanco. */
+.qr {
+  width: min(80vw, 80vh);
+  aspect-ratio: 1;
+  padding: var(--space-4);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+@media (max-width: 52rem) {
+  .split {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .info {
+    justify-items: center;
+  }
+
+  .qr {
+    width: min(90vw, 70vh);
+  }
+}

@@ -1,0 +1,379 @@
+.book {
+  width: 100%;
+  color: white;
+  margin: auto;
+  isolation: isolate;
+  font: 600 16px system-ui;
+  position: relative;
+  --lime: #c3ff32;
+  max-width: min(680px, 81svh);
+}
+.book button {
+  cursor: pointer;
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.book button:focus-visible {
+  outline: 3px solid #bcff38;
+  outline-offset: 2px;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.08;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  perspective: 1100px;
+  isolation: isolate;
+}
+.scene:before,
+.scene:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.scene:before {
+  inset: -5% -1%;
+  background:
+    radial-gradient(ellipse at 45% 45%, #6950e696, transparent 67%),
+    radial-gradient(ellipse at 70% 65%, #6749df42, transparent 50%);
+}
+.scene:after {
+  inset: 81% 2% 0%;
+  background: radial-gradient(ellipse, #080221c2, transparent 70%);
+  filter: blur(5px);
+}
+.scene canvas,
+.poster {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+}
+.webgl {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 15px 10px #07011cc9) drop-shadow(0 3px 2px #09021da8);
+}
+.flat,
+.webgl {
+  opacity: 0;
+}
+.flat,
+.poster {
+  border-radius: 4% 6% 6% 4%;
+  box-shadow:
+    0 2px #bdb5ed,
+    0 4px #513891,
+    0 6px #fff,
+    0 10px #462c8e,
+    0 24px 26px #070222a0;
+  width: 90%;
+  height: 80%;
+}
+.scene[data-closed="true"] .flat,
+.poster {
+  width: 54%;
+  height: 87%;
+}
+.poster {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  letter-spacing: 0.12em;
+  background: linear-gradient(140deg, #5933be, #12092e);
+  border: 1px solid #aafaff;
+}
+.poster div {
+  width: 92px;
+  height: 80px;
+  background: url("./logo-dekids.png") center/contain no-repeat;
+}
+.scene[data-render] .poster {
+  display: none;
+}
+.scene[data-render="flat"] .flat,
+.scene[data-render="3d"] .webgl {
+  opacity: 1;
+}
+.scene button {
+  position: absolute;
+  border-radius: 12px;
+}
+.front {
+  inset: 6% 20%;
+  cursor: grab !important;
+}
+.front:active {
+  cursor: grabbing !important;
+}
+.globe {
+  inset: 25% 52% 24% 6%;
+}
+.seal {
+  left: 58%;
+  width: 29%;
+  height: 28%;
+  top: 21%;
+  cursor: zoom-in !important;
+}
+.seal[data-slot="1"] {
+  top: 52%;
+}
+.seal:hover {
+  box-shadow: inset 0 0 20px #fff9;
+}
+.corner {
+  left: 3%;
+  bottom: 8%;
+  cursor: grab !important;
+}
+.corner[data-next] {
+  left: auto;
+  right: 3%;
+}
+.scene[data-render="flat"] .corner:after {
+  content: "";
+  position: absolute;
+  bottom: 24%;
+  left: 26%;
+  border: 10px solid transparent;
+  border-color: transparent transparent #9b85ec #9b85ec;
+  filter: drop-shadow(2px -2px 3px #19084555);
+}
+.scene[data-render="flat"] .corner[data-next]:after {
+  transform: rotateY(180deg);
+}
+.book nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid #d7dbff3a;
+  border-radius: 60px;
+  padding: 5px;
+  background: linear-gradient(165deg, #302858e6, #110e26e6);
+  box-shadow:
+    0 10px 30px #05001a55,
+    inset 0 1px #ffffff15;
+  margin: 15px auto 0;
+}
+.book nav button {
+  border: 1px solid #ffffff24;
+  border-radius: 44px;
+  background: linear-gradient(155deg, #ffffff1f, #917cfe10);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s;
+}
+.book nav button:enabled:hover {
+  transform: translateY(-3px);
+  border-color: #97faff;
+}
+.book button.open,
+.book button.arrow:nth-child(3):enabled {
+  background: linear-gradient(150deg, #e5ff88, var(--lime));
+  box-shadow:
+    inset 0 -2px 1px #739a49,
+    inset 0 1px #fff;
+  color: #190829;
+  font-size: 22px;
+}
+.book button.open {
+  gap: 12px;
+  font-size: 17px;
+  min-height: 54px;
+  padding: 0 clamp(12px, 5vw, 32px);
+}
+.book .center {
+  flex-direction: column;
+  padding: 0 20px;
+  font-size: 13px;
+  gap: 2px;
+  background: none;
+  border: none;
+}
+.center span {
+  font: 600 13px monospace;
+  color: #92faff;
+}
+.book button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.audio[aria-pressed="true"] {
+  color: var(--lime);
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.modal {
+  color: white;
+  background: transparent;
+  padding: 0;
+  max-width: 94vw;
+  width: min(430px, 94vw);
+  border: none;
+  border-radius: 32px;
+}
+.modal::backdrop {
+  background: #070220ce;
+  backdrop-filter: blur(9px);
+}
+.modal > div {
+  padding: 56px 14px 28px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  perspective: 800px;
+  background:
+    radial-gradient(ellipse at 50% 49%, var(--tone), transparent 68%), #130933;
+  border: 1px solid #b8faff88;
+  border-radius: inherit;
+  overflow-wrap: anywhere;
+}
+.modal button {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  font-size: 28px;
+}
+.modal small,
+.modal time {
+  font: 15px monospace;
+  color: #8cffff;
+}
+.modal h2 {
+  font: bold 32px system-ui;
+  letter-spacing: -0.04em;
+}
+.medal {
+  width: min(96%, 46dvh);
+  aspect-ratio: 1;
+  position: relative;
+  perspective: 800px;
+}
+.medal canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  transform: rotateX(var(--lean, 0deg)) rotateY(var(--rot, 0deg));
+  transition: transform 0.16s ease-out;
+  filter: drop-shadow(0 12px 12px #0c032e99);
+  animation: glint 5s infinite alternate;
+}
+@keyframes glint {
+  to {
+    filter: drop-shadow(0 18px 14px #0c032e99) hue-rotate(32deg)
+      brightness(1.15);
+  }
+}
+@media (max-width: 520px) {
+  .scene {
+    aspect-ratio: 0.92;
+  }
+  .scene[data-closed="true"] .flat,
+  .poster {
+    width: 60%;
+  }
+  .flat {
+    height: 73%;
+  }
+  .scene[data-closed="true"] .flat {
+    height: 87%;
+  }
+  .corner {
+    bottom: 13%;
+  }
+  .book nav {
+    gap: 6px;
+  }
+  .book .center {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.cloud {
+  inset: 23% 10% 36% 55%;
+  border-radius: 50% !important;
+}
+.scene[data-render="flat"] .cloud {
+  display: none;
+}
+
+.book nav button:enabled:active {
+  transform: scale(0.95);
+}
+.modal[open] > div {
+  animation: inspect 0.34s cubic-bezier(0.2, 0.78, 0.3, 1);
+}
+@keyframes inspect {
+  from {
+    opacity: 0;
+    transform: scale(0.73) translateY(36px);
+  }
+}
+@media (max-width: 350px) {
+  .book nav {
+    gap: 2px;
+    padding: 3px;
+  }
+  .book .center {
+    padding: 0 5px;
+  }
+}
+.medal canvas + canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  transform: none;
+  animation: none;
+  filter: drop-shadow(0 14px 10px #0c032eaa);
+}
+
+.scene[data-render="flat"] .globe {
+  display: none;
+}
+@media (max-height: 640px) and (min-width: 480px) {
+  .book {
+    max-width: max(280px, 72svh);
+  }
+  .scene {
+    aspect-ratio: 1.08;
+  }
+}
+.medal canvas.webgl {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (pointer: coarse) {
+  .webgl {
+    filter: none;
+  }
+  .modal::backdrop {
+    backdrop-filter: none;
+  }
+}

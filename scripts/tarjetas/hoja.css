@@ -1,0 +1,53 @@
+/* HOJA CARTA (de pasaporte-sonnet; Haiku no la toca). 2 x 2 tarjetas por hoja, con marcas de corte en las esquinas
+   de cada tarjeta. El tamaño de la tarjeta sale de --card-w y --card-h. */
+@page { size: 215.9mm 279.4mm; margin: 0; }
+
+:root {
+  --card-w: 90mm;
+  --card-h: 120mm;
+  --gap: 12mm;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.hoja {
+  width: 215.9mm;
+  height: 279.4mm;
+  display: grid;
+  grid-template-columns: repeat(2, var(--card-w));
+  grid-template-rows: repeat(2, var(--card-h));
+  gap: var(--gap);
+  justify-content: center;
+  align-content: center;
+  break-after: page;
+  page-break-after: always;
+}
+.hoja:last-child { break-after: auto; page-break-after: auto; }
+
+.celda {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+}
+
+/* Marcas de corte: cuatro rayitas en las esquinas, afuera de la tarjeta */
+.celda::before,
+.celda::after,
+.corte-i,
+.corte-d {
+  content: "";
+  position: absolute;
+  width: 4mm;
+  height: 0.2mm;
+  background: #000;
+}
+.celda::before { top: -0.1mm; left: -6mm; }
+.celda::after { top: -0.1mm; right: -6mm; }
+.corte-i { bottom: -0.1mm; left: -6mm; }
+.corte-d { bottom: -0.1mm; right: -6mm; }
+.v1, .v2, .v3, .v4 { position: absolute; width: 0.2mm; height: 4mm; background: #000; }
+.v1 { top: -6mm; left: -0.1mm; }
+.v2 { top: -6mm; right: -0.1mm; }
+.v3 { bottom: -6mm; left: -0.1mm; }
+.v4 { bottom: -6mm; right: -0.1mm; }

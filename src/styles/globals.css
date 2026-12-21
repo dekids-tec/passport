@@ -1,0 +1,178 @@
+/* Paleta Antigravedad (violeta profundo, cian y verde lima), tomada del prototipo deki/.
+   Los nombres --color-* se conservan porque los usan varios componentes. */
+:root {
+  --night: #10021f;
+  --violet: #32105f;
+  --violet-soft: #4b1c8a;
+  --ink: #f8f5ff;
+  --cyan: #3ff0ff;
+  --accent: #c0ff29;
+  --line: #ffffff38;
+
+  --color-bg: var(--night);
+  --color-text: var(--ink);
+  --color-muted: #d6c9ef;
+
+  --headline: ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --target: 3rem; /* alto mínimo de cualquier botón o link de acción: 48 px */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--color-text);
+  background:
+    radial-gradient(60rem 40rem at 90% -10%, var(--violet-soft) 0%, transparent 60%),
+    radial-gradient(50rem 36rem at -10% 110%, #0b3b4a 0%, transparent 60%),
+    var(--color-bg);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--headline);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 2.75rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0;
+  max-width: 36rem;
+}
+
+ol,
+ul {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+input {
+  min-height: var(--target);
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Botones de acción: grandes, con toque cómodo en celular. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--night);
+  font-family: var(--headline);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+
+.cta-2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--cyan);
+  background: transparent;
+  color: var(--cyan);
+  font-family: var(--headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cta:disabled,
+.cta-2:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Contenedor de página de texto: una columna, centrada, con aire. */
+.pagina {
+  display: grid;
+  gap: var(--space-6);
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) 8rem;
+}
+
+/* Texto solo para lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Aviso sencillo (tarjetas de color violeta). */
+.tarjeta {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: 1.25rem;
+  background: var(--violet);
+  border: 1px solid var(--line);
+}

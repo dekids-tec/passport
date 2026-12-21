@@ -1,0 +1,17 @@
+.welcome {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: 1.25rem;
+  background: var(--violet);
+  border: 2px solid var(--accent);
+  font-size: 1.125rem;
+}
+
+.welcome a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--cyan);
+  font-weight: 700;
+}

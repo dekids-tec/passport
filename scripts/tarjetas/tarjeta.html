@@ -1,0 +1,26 @@
+<!-- PLANTILLA DE LA TARJETA (diseño de pasaporte-haiku). Una tarjeta por Dekidser ID. Estilo del boleto de Pagos.
+     El generador reemplaza estos tres marcadores (no los borres ni cambies su escritura):
+       {{CODE}}    el ID, por ejemplo DK-482-7135
+       {{QR_SVG}}  el QR como <svg> (apunta a {{URL}}); escala al 100 % de su caja
+       {{URL}}     la dirección completa de ese ID (va en el enlace; se muestra como passport.dekids.com.mx)
+     La tarjeta llena su celda; el tamaño lo pone la hoja (--card-w y --card-h en hoja.css, que NO es de Haiku).
+     Solo HTML y CSS, sin JavaScript. -->
+<article class="tarjeta">
+  <header class="tarjeta-cabeza">
+    <h1 class="tarjeta-titulo">Pasaporte Dekids</h1>
+  </header>
+
+  <div class="tarjeta-cuerpo">
+    <p class="tarjeta-etiqueta">Tu Dekidser ID</p>
+    <p class="tarjeta-id">{{CODE}}</p>
+
+    <div class="tarjeta-qr">{{QR_SVG}}</div>
+
+    <p class="tarjeta-llamado">Escanéala para abrir tu pasaporte</p>
+    <a class="tarjeta-enlace" href="{{URL}}">passport.dekids.com.mx</a>
+  </div>
+
+  <div class="tarjeta-corte" aria-hidden="true"></div>
+
+  <p class="tarjeta-pie">Guárdala: la usarás en cada visita. Si la pierdes, escribe al equipo Dekids.</p>
+</article>

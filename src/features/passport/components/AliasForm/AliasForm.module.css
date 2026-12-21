@@ -1,0 +1,34 @@
+.form {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: 1.25rem;
+  background: var(--violet);
+  border: 2px solid var(--accent);
+}
+
+.label {
+  font-family: var(--headline);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.input {
+  min-height: 3.5rem;
+  padding: 0 var(--space-4);
+  border-radius: 999px;
+  border: 2px solid var(--cyan);
+  background: var(--night);
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+.error {
+  color: #ff9fbf;
+  font-weight: 700;
+}

@@ -1,0 +1,34 @@
+section div a.offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  justify-content: start;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff45;
+  width: 100%;
+  max-width: 29rem;
+  text-align: left;
+}
+.offer strong {
+  color: #c2ff3d;
+  font-size: 1.22em;
+  letter-spacing: -0.03em;
+}
+.offer span {
+  font-size: 16px;
+  color: white;
+}
+.offer i {
+  font: 24px system-ui;
+  grid-area: 1/2/3;
+  align-self: center;
+  transition: transform 0.24s;
+}
+.offer:hover i {
+  transform: translate(3px, -3px);
+}
+section div button.open {
+  color: #99ffff;
+  margin-top: 12px;
+  font-weight: 700;
+}

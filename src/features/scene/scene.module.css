@@ -1,0 +1,191 @@
+.host,
+.flight {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: white;
+  border: none;
+  padding: 0;
+  isolation: isolate;
+}
+.host {
+  width: min(100%, 32rem);
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.host:before,
+.flight:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./deki.webp") center/80% auto no-repeat;
+  z-index: -1;
+}
+.host:has(canvas[data-ready]:not([hidden])):before {
+  opacity: 0;
+}
+.host canvas,
+.flight canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.host canvas[data-ready],
+.flight canvas[data-ready] {
+  opacity: 1;
+  transition: opacity 0.35s;
+}
+.flight {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #18063e url("./origen.webp") center/cover;
+}
+.flight:before,
+.flight div {
+  width: min(80vw, 58dvh);
+  margin: auto;
+}
+.flight:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(white, #98eaff, #9665ef);
+  opacity: var(--atmosphere, 0);
+  pointer-events: none;
+}
+.flight strong,
+.flight footer {
+  position: absolute;
+  padding: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  text-shadow: 0 1px 10px #13032e;
+}
+.flight strong {
+  top: 5%;
+  font-size: clamp(1.5rem, 5vw, 4rem);
+}
+.flight footer {
+  bottom: 5%;
+  z-index: 1;
+}
+.flight button {
+  cursor: pointer;
+  background: #120c32dc;
+  border: 1px solid #aff;
+  border-radius: 40px;
+  min-height: 48px;
+  color: white;
+  padding: 0 18px;
+}
+.flight button:hover {
+  background: #423198;
+}
+@media (prefers-reduced-motion: reduce) {
+  .host:active {
+    filter: brightness(1.2);
+  }
+}
+.fast {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  color: white;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #6536b3, #0e0423 70%);
+}
+.fast:before,
+.fast:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.fast:before {
+  inset: -25%;
+  background:
+    radial-gradient(2px 2px at 40% 15%, #fff, transparent) 0 0/82px 78px,
+    radial-gradient(2px 2px at 10% 60%, #a4edff, transparent) 0 0/55px 68px;
+  animation: rush 2.5s ease-in both;
+}
+.fast:after {
+  width: 180vmax;
+  height: 180vmax;
+  top: 67%;
+  background: radial-gradient(
+    circle at 50% 0,
+    #8fdfff,
+    #6645ca 12%,
+    #220743 25%
+  );
+  box-shadow:
+    0 0 4vh #7aeaff,
+    inset 0 1vh 2vh #fff;
+  border-radius: 50%;
+  animation: rise 2.35s both;
+}
+.fast div {
+  width: min(76vw, 50vh);
+  aspect-ratio: 1;
+  background: url("./deki.webp") center/contain no-repeat;
+  animation: launch 2.4s ease-in-out both;
+  z-index: 1;
+}
+.fast strong,
+.fast button {
+  position: absolute;
+  z-index: 2;
+  font: 700 clamp(24px, 6vw, 54px) system-ui;
+  top: 10%;
+}
+.fast button {
+  top: auto;
+  bottom: 8%;
+  border: 1px solid #fff8;
+  background: #190831cc;
+  border-radius: 32px;
+  min-height: 50px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 22px;
+}
+@keyframes launch {
+  0% {
+    transform: translateY(36%) scale(0.84);
+  }
+  40% {
+    transform: translateY(-22%) rotate(-18deg) scale(0.55);
+  }
+  85% {
+    transform: translateY(26%) rotate(9deg);
+  }
+  100% {
+    transform: translateY(15%);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(40vh);
+  }
+}
+@keyframes rush {
+  to {
+    transform: scale(3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fast div,
+  .fast:before,
+  .fast:after {
+    animation: none;
+  }
+}
+.host canvas[data-ready] {
+  transition: none;
+}

@@ -1,0 +1,41 @@
+/* Pantalla completa para el juego (Codex). El marco estorba lo mínimo: solo el botón de volver,
+   flotando en la esquina superior izquierda, dentro de las zonas seguras del celular. */
+.main {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--night);
+}
+
+.nav {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
+  left: calc(env(safe-area-inset-left, 0px) + var(--space-2));
+  z-index: 5;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  border: 2px solid var(--cyan);
+  background: rgb(16 2 31 / 0.85);
+  color: var(--ink);
+  font-family: var(--headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  backdrop-filter: blur(4px);
+}
+
+/* El juego ocupa todo, pero se mantiene dentro de las zonas seguras (muesca, barra de inicio). */
+.game {
+  display: grid;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+}

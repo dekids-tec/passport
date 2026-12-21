@@ -1,0 +1,41 @@
+{
+  "name": "dekids-pasaporte",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build",
+    "start": "next start -p 3003",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:logic": "tsx scripts/check-logic.ts",
+    "check:flow": "tsx scripts/flow-db.ts",
+    "check:survey": "tsx scripts/flow-survey.ts",
+    "tarjetas": "tsx --env-file-if-exists=.env.local scripts/tarjetas.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.12.0",
+    "next": "16.5.2",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-boundaries": "^7.4.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@11.21.0"
+}
