@@ -8,10 +8,10 @@ import type { ClaimOutcome } from "@/features/passport/types/claim.types";
 import type { PassportView, SurveyAnswer, SurveyQuestion } from "@/features/passport/types/passport.types";
 
 const ERRORS = {
-  invalid: "Revisa tus respuestas, o salta la encuesta.",
+  invalid: "Revisa tus respuestas o salta la encuesta.",
   session: "Abre tu pasaporte otra vez para contestar.",
-  limit: "Espera unos minutos y vuelve a intentarlo.",
-  error: "No pudimos guardar tus respuestas. Inténtalo otra vez o salta.",
+  limit: "Demasiados intentos. Espera unos minutos y prueba otra vez.",
+  error: "No se guardaron tus respuestas. Intenta de nuevo o salta.",
 } as const;
 
 export type ClaimFlowProps = {

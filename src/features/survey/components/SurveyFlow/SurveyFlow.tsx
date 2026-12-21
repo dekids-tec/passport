@@ -72,7 +72,7 @@ export function SurveyFlow({
       </div>
       <div className={styles.intro}>
         <span aria-hidden />
-        Tu sello ya está guardado.
+        Tu sello ya es tuyo.
       </div>
       <form
         aria-busy={pending}
@@ -83,7 +83,7 @@ export function SurveyFlow({
       >
         <section key={q.id}>
           <small>
-            Pregunta {index + 1} de {questions.length}　·　
+            {index + 1} de {questions.length} ·{" "}
             {q.required ? "Obligatoria" : "Opcional"}
           </small>
           <h1 ref={heading} tabIndex={-1} id="survey-question">
@@ -154,7 +154,7 @@ export function SurveyFlow({
             {pending
               ? "Enviando…"
               : last
-                ? "Enviar y ver mi sello"
+                ? "Ver mi sello"
                 : "Siguiente"}
             　→
           </button>

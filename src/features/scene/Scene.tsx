@@ -46,7 +46,7 @@ export function DekiHost({
     };
   }, []);
   return (
-    <button type="button" className={s.host} aria-label="Saludar a Deki">
+    <button type="button" className={s.host} aria-label="Saludar a Tavi">
       <canvas data-mood={mood} ref={ref} />
     </button>
   );
@@ -111,7 +111,7 @@ export function FlightReplay({
         <button aria-pressed={sound.enabled} onClick={sound.toggle}>
           Audio {sound.enabled ? "sí" : "no"}
         </button>
-        <button onClick={finish}>Saltar vuelo →</button>
+        <button onClick={finish}>Saltar →</button>
       </footer>
     </div>
   );
@@ -144,7 +144,7 @@ export function Flight({
     <div className={s.fast}>
       <div aria-hidden />
       <strong role="status">Rumbo a {planet.name}</strong>
-      <button onClick={finish}>Saltar vuelo →</button>
+      <button onClick={finish}>Saltar →</button>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function WelcomeNotice({ show }: { show: boolean }) {
   if (!visible) return null;
   return (
     <p role="status" className={styles.welcome}>
-      ¡Bienvenido, explorador! <Link href="/#como-funciona">Mira cómo funciona</Link>
+      ¡Tu pasaporte está listo! <Link href="/#como-funciona">Mira cómo funciona</Link>
     </p>
   );
 }

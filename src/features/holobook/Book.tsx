@@ -64,11 +64,11 @@ export function StampReveal({
     return <FlightReplay planet={planet} onLanded={() => setReplay(false)} />;
   return (
     <div className={s.reveal} style={tint(planet.color)}>
-      <small role="status">Sello recibido</small>
+      <small role="status">Sello nuevo</small>
       <h2>{planet.name}</h2>
       <Seal planet={planet} stamp={stamp} />
       <p>{stamp.experienceName}</p>
-      <button onClick={onDone}>Ver mi libreta →</button>
+      <button onClick={onDone}>Ver mi pasaporte →</button>
       <div>
         <button className={s.replay} onClick={() => setReplay(true)}>
           Ver vuelo en 3D

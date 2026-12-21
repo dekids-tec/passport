@@ -55,3 +55,8 @@ CLAUDE.md
 .codex/
 .cursor/
 .mcp.json
+/docs
+
+# relación de IDs con datos de niños y papás (datos personales)
+scripts/*.xlsx
+

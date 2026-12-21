@@ -485,7 +485,7 @@ export function page(
       text(c, "CREDENCIAL", 116, 43, blue, 316, 460, "monospace");
       securityPrint(c, 316, 353, "#b8eaff55");
       hologram(c, art, 316, 353, 168);
-      text(c, view.alias || "Explorador", 591, 68, "white");
+      text(c, view.alias || "Sin apodo", 591, 68, "white");
       text(c, view.code, 685, 58, mint, 312, 534, "monospace");
       text(c, "Desde el " + date(view.since), 766, 42, blue);
       const visits = view.planets.filter((v) => v.visited).length;

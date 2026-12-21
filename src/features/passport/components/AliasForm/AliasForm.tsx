@@ -13,7 +13,7 @@ export function AliasForm() {
   return (
     <form action={action} className={styles.form}>
       <label htmlFor="alias" className={styles.label}>
-        Elige tu apodo de explorador
+        Elige tu apodo
       </label>
       <input id="alias" name="alias" type="text" minLength={2} maxLength={20} required autoComplete="off" className={styles.input} />
       <p className={styles.hint}>Un apodo, no tu nombre real.</p>

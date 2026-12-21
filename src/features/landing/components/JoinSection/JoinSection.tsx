@@ -14,13 +14,12 @@ export function JoinSection({ experiences, onOpenPassport }: JoinSectionProps) {
       <div>
         <small>Únete</small>
         <h2>
-          Tu primer
+          Gana tu primer
           <br />
-          <em>planeta.</em>
+          <em>sello.</em>
         </h2>
         <p>
-          Vive una experiencia y gana tu pasaporte. Tu Dekidser ID viene en tu
-          correo y en tu tarjeta.
+          Tu DekidserID llega en tu correo y en tu pase de abordaje.
         </p>
         {experiences.map((e) => (
           <a

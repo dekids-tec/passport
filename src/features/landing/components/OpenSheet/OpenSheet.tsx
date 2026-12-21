@@ -86,8 +86,7 @@ function SheetDialog({
       <div className={styles.main}>
         <h2 id="open-sheet-title">Abre tu pasaporte</h2>
         <p className={styles.lead}>
-          Usa los 7 dígitos de tu Dekidser ID o escanea el QR de tu tarjeta con
-          la cámara.
+          Escribe los 7 dígitos de tu DekidserID o escanea el QR de tu pase de abordaje.
         </p>
 
         <form
@@ -141,7 +140,7 @@ function SheetDialog({
               className={styles.submit}
               disabled={!full || pending}
             >
-              {pending ? "…" : "Abrir"}
+              {pending ? "Abriendo…" : "Abrir"}
             </button>
           </div>
 

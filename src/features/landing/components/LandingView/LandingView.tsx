@@ -25,9 +25,9 @@ export type LandingViewProps = {
   onOpenPassport: () => void;
 };
 const chapters = ["inicio", "dekis", "como-funciona", "unete", "papas"];
-const titles = ["Inicio", "Los Dekis", "Cómo funciona", "Únete", "Familias"];
+const titles = ["Inicio", "Los Dekis", "Cómo funciona", "Únete", "Tu ID"];
 const prompts = [
-  "Toca a Deki",
+  "Toca a Tavi",
   "Pasar el balón",
   "Gira el sello",
   "Haz una pirueta",
@@ -173,7 +173,7 @@ export function LandingView({
     const main = ref.current.closest("main");
     const u = x / innerWidth;
     if (main)
-      main.dataset.receiver = u < 0.36 ? "Piko" : u > 0.64 ? "Zumi" : "Deki";
+      main.dataset.receiver = u < 0.36 ? "Piko" : u > 0.64 ? "Zumi" : "Tavi";
   }
   const response = tap ? replies[chapter] : prompts[chapter];
   return (
@@ -282,8 +282,7 @@ export function LandingView({
               con <em>Dekids</em>
             </h1>
             <p>
-              Cada experiencia es un planeta. Cada visita deja un sello. ¿Hasta
-              dónde vas a llegar?
+              Cada visita a Dekids te da un sello en tu pasaporte.
             </p>
             <a className={s.next} href="#dekis">
               Conoce a los Dekis <span>↓</span>
@@ -295,11 +294,11 @@ export function LandingView({
             <h2 id="dekis-title">
               Conoce a los <em>Dekis</em>
             </h2>
-            <p>Piko, Deki y Zumi te acompañan en cada aventura.</p>
+            <p>Una raza que explora el universo. Piko, Tavi y Zumi te acompañan.</p>
           </div>
           <div className={s.aim}>
             <span>Piko</span>
-            <span>Deki</span>
+            <span>Tavi</span>
             <span>Zumi</span>
             <p>
               <b>Apunta y haz clic</b>

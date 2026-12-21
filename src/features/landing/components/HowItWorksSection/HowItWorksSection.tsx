@@ -5,16 +5,16 @@ export function HowItWorksSection() {
       <div>
         <small>Cómo funciona</small>
         <h2>
-          De visita
+          Registra
           <br />
-          <em>en visita.</em>
+          <em>tus visitas</em>
         </h2>
         <ol>
-          <li>Abre tu pasaporte con tu ID de 7 dígitos.</li>
-          <li>Escanea el QR de cada sesión para recibir tu sello.</li>
-          <li>Pronto nacerá tu propio Deki.</li>
+          <li>Vive una experiencia y recibe tu ID.</li>
+          <li>Escanea el QR de la pantalla: cae tu sello.</li>
+          <li>Junta sellos y llega a tu propio Deki.</li>
         </ol>
-        <a href="#unete">Elige tu planeta　↓</a>
+        <a href="#unete">Ver experiencias ↓</a>
       </div>
     </section>
   );

@@ -293,7 +293,7 @@ export function journey(
             projected.set(2.46, focus - 0.5, z + 0.26).project(camera).x);
       const side = receiver();
       actors.aim(side);
-      const name = side < 0 ? "Piko" : side > 0 ? "Zumi" : "Deki";
+      const name = side < 0 ? "Piko" : side > 0 ? "Zumi" : "Tavi";
       if (root.dataset.receiver !== name) root.dataset.receiver = name;
       if (previousSize) {
         lastTransform = "";

@@ -920,7 +920,7 @@
     transform 0.16s;
 }
 .main[data-receiver="Piko"] .aim span:first-child,
-.main[data-receiver="Deki"] .aim span:nth-child(2),
+.main[data-receiver="Tavi"] .aim span:nth-child(2),
 .main[data-receiver="Zumi"] .aim span:nth-child(3) {
   color: var(--lime);
   transform: scale(1.14);

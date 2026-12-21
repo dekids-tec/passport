@@ -357,6 +357,17 @@ function createIceGame(
     dirty = false;
   }
   function finish(cause?: Status["reason"]) {
+    // Only the cubes still in play are visible in the frozen result.
+    if (cause) {
+      outline.color.setHex(0xffefd4);
+      outline.opacity = 1;
+      for (const tower of towers) {
+        const material = tower.blocks[0].mesh.material;
+        material.color.setHex(0xff704a);
+        material.emissive.setHex(0xff592c);
+        material.emissiveIntensity = 0.8;
+      }
+    }
     reason = cause;
     win = elapsed;
     finished = true;
@@ -580,14 +591,14 @@ function createIceGame(
           z,
         );
         gem.rotation.y = reduced ? 0 : t * 2;
-        gem.visible = pool.visible = !hit;
+        gem.visible = pool.visible = !hit && !reason;
         const close = !hit && Math.hypot(x - pos.x, z - pos.z) <= reach;
         gem.scale.setScalar(
           close ? 1.42 + (reduced ? 0 : 0.12 * Math.sin(6 * t)) : 1,
         );
         gem.material.color.copy(base.material.color);
         if (close) gem.material.color.lerp(white, 0.64);
-        base.material.opacity = hit ? 0.14 : close ? 1 : 0.55;
+        base.material.opacity = reason ? 0 : hit ? 0.14 : close ? 1 : 0.55;
       }
       const danger = score === towers.length - 1;
       border.material.uniforms.time.value = reduced ? 0 : t;
@@ -636,13 +647,32 @@ function createIceGame(
       shock.scale.setScalar(0.3 + 9 * (t - blast));
       shock.material.opacity = Math.max(0, 1 - (t - blast) / 0.55);
       const aspect = width / height;
-      const distance = Math.max(21.6, 22.6 / aspect);
+      // Fit the frozen board between the loss summary and the retry controls.
+      const review = !reason
+        ? 0
+        : reduced
+          ? 1
+          : T.MathUtils.smoothstep(t - win, 0, 0.38);
+      const sideLayout = height <= 500 && aspect > 1;
+      const normalDistance = Math.max(21.6, 22.6 / aspect);
+      const reviewDistance = sideLayout
+        ? Math.max(23, 43 / aspect)
+        : height < 700
+          ? 37
+          : 30;
+      const distance = T.MathUtils.lerp(
+        normalDistance,
+        Math.max(normalDistance, reviewDistance),
+        review,
+      );
       follow.lerp(pos, 0.085);
       const target = new T.Vector3(
         follow.x * Math.min(0.42, aspect * 0.22),
         1.1,
         follow.z * 0.34,
       );
+      target.x *= 1 - review;
+      target.z *= 1 - review;
       const arc = 0.38 * Math.sin(Math.PI * enter) + victory * 0.52;
       const pitch = 0.62 + 0.16 * enter - 0.27 * victory;
       const radius = distance * (1 - 0.22 * victory);
@@ -662,7 +692,7 @@ function createIceGame(
         width,
         height,
         previousX * (1 - enter),
-        previousY * (1 - enter),
+        previousY * (1 - enter) + (sideLayout ? 0 : 0.075 * height * review),
         width,
         height,
       );

@@ -91,7 +91,7 @@ export function EventStage({ screen }: { screen: EventScreenView }) {
           </div>
         </div>
         <div className={s.arrivals}>
-          <strong>Últimas llegadas</strong>
+          <strong>Acaban de llegar</strong>
           <ul aria-live="polite">
             {recent.slice(0, 6).map((r) => (
               <li key={r.at + r.maskedCode}>
@@ -99,17 +99,17 @@ export function EventStage({ screen }: { screen: EventScreenView }) {
               </li>
             ))}
           </ul>
-          {!recent.length && <p>¡Tu ID puede ser el primero!</p>}
+          {!recent.length && <p>Inaugura la lista con tu sello.</p>}
         </div>
       </section>
       <section className={s.scan}>
         {screen.active && screen.qrSvg ? (
           <>
-            <h2>Escanea para recibir tu sello</h2>
+            <h2>Escanea y recibe tu sello</h2>
             <Code svg={screen.qrSvg} />
           </>
         ) : (
-          <h2>Sesión cerrada</h2>
+          <h2>Esta sesión ya cerró</h2>
         )}
       </section>
     </main>

@@ -6,9 +6,9 @@ export type ClaimMessageKind = "already_stamped" | "no_ticket" | "expired" | "ra
 // PRESENTACIÓN (Haiku). Los textos vienen de PASAPORTE-CONTRATO §6; no cambiar su sentido.
 const MESSAGES: Record<ClaimMessageKind, string> = {
   already_stamped: "Ya tienes tu sello de hoy.",
-  no_ticket: "No encontramos tu boleto para esta sesión, pide ayuda al equipo.",
+  no_ticket: "No encontramos tu boleto para esta sesión. Pide ayuda al equipo.",
   expired: "Este QR ya no está activo.",
-  rate_limited: "Espera unos minutos y vuelve a intentarlo.",
+  rate_limited: "Demasiados intentos. Espera unos minutos y prueba otra vez.",
 };
 
 export function ClaimMessage({ kind }: { kind: ClaimMessageKind }) {

@@ -82,6 +82,8 @@ function Reader({ view, openAt, onPageChange }: Props) {
   function previous() {
     if (!closed) go(index - 1);
   }
+  const visited = view.planets.filter((p) => p.visited).length;
+  const total = view.planets.reduce((n, p) => n + p.stamps.length, 0);
   const stamps = planet?.visited ? planet.stamps.slice(offset, offset + 2) : [];
   return (
     <div
@@ -117,10 +119,9 @@ function Reader({ view, openAt, onPageChange }: Props) {
           {index === 0 && (
             <>
               {" "}
-              {view.alias} {view.code}. Desde {date(view.since)}.{" "}
-              {view.planets.filter((p) => p.visited).length} planetas.{" "}
-              {view.planets.reduce((n, p) => n + p.stamps.length, 0)} sellos.{" "}
-              Conoce a tu Deki próximamente.
+              {view.alias} {view.code}. Desde {date(view.since)}. {visited}{" "}
+              {visited === 1 ? "planeta" : "planetas"}. {total}{" "}
+              {total === 1 ? "sello" : "sellos"}. Conoce a tu Deki próximamente.
             </>
           )}
           {planet && !planet.visited ? "Planeta bloqueado" : ""}
@@ -233,13 +234,13 @@ function Reader({ view, openAt, onPageChange }: Props) {
               type="button"
               className={s.center}
               onClick={() => go(-1)}
-              aria-label="Cerrar libreta y ver portada"
+              aria-label={`Ir a portada. Hoja ${index + 1} de ${list.length}`}
             >
               <span>
                 {String(index + 1).padStart(2, "0")} /{" "}
                 {String(list.length).padStart(2, "0")}
               </span>
-              Portada
+              Ir a portada
             </button>
             <button
               type="button"

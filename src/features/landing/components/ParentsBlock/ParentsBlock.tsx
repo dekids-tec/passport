@@ -3,19 +3,18 @@ export function ParentsBlock() {
   return (
     <section className={s.family} id="papas">
       <div>
-        <small>Para papás y mamás</small>
+        <small></small>
         <h2>
-          Explorar
+          El
           <br />
-          <em>en familia.</em>
+          <em>DekidserID</em>
         </h2>
         <p>
-          Para ver sus sellos y jugar con Deki solo necesitan el ID. No se pide
-          nombre ni correo.
+          Tu pasaporte no pide datos personales: solo tu DekidserID.
         </p>
         <p>
-          ¿Perdieron la tarjeta? Busquen su ID en el correo de la compra o
-          escriban al equipo Dekids.
+          ¿No tienes tu DekidserID? No te preocupes, escribe al equipo Dekids
+          para recuperarlo.
         </p>
       </div>
     </section>
