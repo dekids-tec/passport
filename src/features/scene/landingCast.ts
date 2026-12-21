@@ -27,13 +27,13 @@ function luminous(color: number) {
     depthWrite: false,
   });
 }
-export function cast() {
+export function cast(sharp: boolean) {
   const group = new T.Group(),
-    host = createDeki();
+    host = createDeki(sharp);
   group.add(host.body);
   function prepare() {
-    const piko = companion("water"),
-      zumi = companion("mist"),
+    const piko = companion("water", sharp),
+      zumi = companion("mist", sharp),
       field = pitch();
     group.add(piko.root, zumi.root, field.group);
     field.group.visible = piko.root.visible = zumi.root.visible = false;

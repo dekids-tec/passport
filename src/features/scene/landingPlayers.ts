@@ -1,7 +1,7 @@
 import * as T from "three";
 
 // One animated surface per companion. Both share a shader and a grounded pivot.
-export function companion(element: "water" | "mist") {
+export function companion(element: "water" | "mist", sharp: boolean) {
   const water = element === "water";
   const root = new T.Group(),
     body = new T.Group();
@@ -65,9 +65,12 @@ export function companion(element: "water" | "mist") {
         gl_FragColor=vec4(color,1.);
       }`,
   });
-  const shell = new T.Mesh(new T.SphereGeometry(1, 48, 36), skin);
+  const shell = new T.Mesh(
+    new T.SphereGeometry(1, sharp ? 64 : 48, sharp ? 48 : 36),
+    skin,
+  );
   body.add(shell);
-  const sphere = new T.SphereGeometry(1, 16, 12);
+  const sphere = new T.SphereGeometry(1, sharp ? 24 : 16, sharp ? 16 : 12);
   function oval(
     parent: T.Group,
     color: number,

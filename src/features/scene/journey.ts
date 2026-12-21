@@ -1,3 +1,4 @@
+import { landingQuality } from "./landingQuality";
 import { lowPower } from "./frames";
 import * as T from "three";
 import { display } from "./display";
@@ -14,18 +15,13 @@ export function journey(
   const root = canvas.closest("main")!;
   const camera = new T.PerspectiveCamera(40, 1, 0.05, 320),
     scene = new T.Scene();
-  const screen = display(
-    canvas,
-    scene,
-    camera,
-    fail,
-    lowPower() ? 310000 : 1300000,
-  );
+  const quality = landingQuality();
+  const screen = display(canvas, scene, camera, fail, quality);
   const ice = new T.Group(),
     world = buildWorld(ice);
   const sky = canopy(),
     gate = portal(),
-    actors = cast();
+    actors = cast(quality.detailedModels);
   // Replace the two background spheres for this flight only.
   function hideSky(layer: T.Group) {
     for (const child of layer.children)

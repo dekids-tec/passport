@@ -37,13 +37,14 @@ function jelly(tint: string) {
   });
 }
 
-export function createDeki() {
+export function createDeki(sharp = false) {
   const body = new T.Group();
   const blue = jelly("#55dafa");
   const tips = jelly("#8582ff");
   const ink = new T.MeshBasicMaterial({ color: 0x101536 });
   const white = new T.MeshBasicMaterial({ color: 0xffffff });
   const detail = new T.SphereGeometry(1, 18, 12);
+  const contours = sharp ? new T.SphereGeometry(1, 32, 22) : detail;
   function ball(
     material: T.Material,
     x: number,
@@ -54,7 +55,11 @@ export function createDeki() {
     d: number,
   ) {
     const mesh = new T.Mesh(
-      w === 1 ? new T.SphereGeometry(1, 36, 24) : detail,
+      w === 1
+        ? new T.SphereGeometry(1, sharp ? 72 : 36, sharp ? 48 : 24)
+        : w >= 0.1
+          ? contours
+          : detail,
       material,
     );
     mesh.position.set(x, y, z);

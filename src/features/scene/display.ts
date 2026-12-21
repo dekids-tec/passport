@@ -1,3 +1,4 @@
+import type { landingQuality } from "./landingQuality";
 import { lowPower, pixels, visibleFrames } from "./frames";
 import * as T from "three";
 export function display(
@@ -5,16 +6,16 @@ export function display(
   scene: T.Scene,
   camera: T.PerspectiveCamera,
   fail: () => void,
-  maximum = Infinity,
+  quality?: ReturnType<typeof landingQuality>,
 ) {
   const low = lowPower();
   let pause: (() => void) | undefined;
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: !low,
+    antialias: quality?.antialias ?? !low,
   });
-  let budget = Math.min(maximum, low ? 550000 : 1700000),
+  let budget = low ? 550000 : 1700000,
     count = 0,
     start = 0;
   // Changing the drawing buffer clears it. Never do that between a render
@@ -24,7 +25,7 @@ export function display(
     pendingSize = false;
     const w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1;
-    const ratio = pixels(w, h, budget);
+    const ratio = quality?.ratio(w, h) ?? pixels(w, h, budget);
     if (
       canvas.width !== Math.floor(w * ratio) ||
       canvas.height !== Math.floor(h * ratio)
@@ -52,10 +53,15 @@ export function display(
         canvas,
         (time) => {
           try {
+            if (quality?.sample(time)) pendingSize = true;
             if (!count) start = time;
             if (++count === 60) {
-              if (time - start > 1150) {
-                if (budget <= 250000 && time - start > 3000) return stop();
+              if (
+                time - start > 3000 &&
+                (quality?.atMinimum ?? budget <= 250000)
+              )
+                return stop();
+              if (!quality && time - start > 1150) {
                 budget = Math.max(
                   250000,
                   Math.min(budget, canvas.width * canvas.height) * 0.7,
@@ -73,6 +79,7 @@ export function display(
           }
         },
         () => {
+          quality?.reset();
           count = 0;
         },
       );
