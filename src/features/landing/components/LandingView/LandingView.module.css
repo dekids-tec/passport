@@ -59,7 +59,6 @@
       #080324d9
     ),
     radial-gradient(ellipse 78% 100% at 6% 54%, #090420da, transparent 79%);
-  background-color: rgb(141 225 255 / var(--flash, 0));
   transition: background-position 0.5s;
 }
 .main:is([data-chapter="1"], [data-chapter="3"]) .sky:after {
@@ -271,6 +270,8 @@
   border-radius: 50%;
   transform: translate(calc(73vw - 50%), calc(50dvh - 50%));
   touch-action: pan-y;
+  /* The invisible hit area fills the pitch. The scene supplies tap feedback. */
+  -webkit-tap-highlight-color: transparent;
   outline-offset: 4px;
 }
 .main:is([data-chapter="1"], [data-chapter="3"]) .touch {

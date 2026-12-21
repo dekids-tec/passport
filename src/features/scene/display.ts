@@ -17,15 +17,25 @@ export function display(
   let budget = Math.min(maximum, low ? 550000 : 1700000),
     count = 0,
     start = 0;
+  // Changing the drawing buffer clears it. Never do that between a render
+  // and its presentation, e.g. when Safari animates the address bar.
+  let pendingSize = true;
   function resize() {
+    pendingSize = false;
     const w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1;
-    renderer.setPixelRatio(pixels(w, h, budget));
-    renderer.setSize(w, h, false);
+    const ratio = pixels(w, h, budget);
+    if (
+      canvas.width !== Math.floor(w * ratio) ||
+      canvas.height !== Math.floor(h * ratio)
+    ) {
+      renderer.setDrawingBufferSize(w, h, ratio);
+    }
   }
-  const observer = new ResizeObserver(resize);
+  const observer = new ResizeObserver(() => {
+    pendingSize = true;
+  });
   observer.observe(canvas);
-  resize();
   function stop() {
     pause?.();
     delete canvas.dataset.ready;
@@ -50,10 +60,11 @@ export function display(
                   250000,
                   Math.min(budget, canvas.width * canvas.height) * 0.7,
                 );
-                resize();
+                pendingSize = true;
               }
               count = 0;
             }
+            if (pendingSize) resize();
             frame(time / 1000);
             renderer.render(scene, camera);
             if (!canvas.dataset.ready) canvas.dataset.ready = "true";

@@ -139,7 +139,6 @@ export function LandingView({
       c.hidden = true;
       dispose?.();
       dispose = undefined;
-      c.parentElement?.style.setProperty("--flash", "0");
     }
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     motion.addEventListener("change", fail);

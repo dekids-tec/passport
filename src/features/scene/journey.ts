@@ -156,7 +156,6 @@ export function journey(
   const projected = new T.Vector3();
   let lastTransform = "",
     previousSize = 0,
-    previousFlash = "",
     prepared = false;
   let idle = 0;
   const defer = (job: () => void) => {
@@ -319,11 +318,6 @@ export function journey(
         target.style.transform = transform;
         lastTransform = transform;
       }
-    }
-    const flash = (1 - smooth(Math.abs(p - 0.53), 0.004, 0.13)).toFixed(3);
-    if (flash !== previousFlash) {
-      previousFlash = flash;
-      canvas.parentElement!.style.setProperty("--flash", flash);
     }
   });
   return () => {
