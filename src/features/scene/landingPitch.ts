@@ -161,6 +161,15 @@ export function pitch() {
   ring.rotation.x = -Math.PI / 2;
   ring.position.set(0, 0.044, 1.32);
   group.add(ring);
+  const selection = new T.Mesh(
+    new T.RingGeometry(0.97, 1.055, 64),
+    new T.MeshBasicMaterial({ color: 0xe1ff50 }),
+  );
+  selection.rotation.x = -Math.PI / 2;
+  group.add(selection);
+  function aim(side: number) {
+    selection.position.set(side * 2.46, 0.055, side ? 0.26 : -0.56);
+  }
   const ball = new T.Group();
   const leather = new T.MeshStandardMaterial({
     color: 0xfffaee,
@@ -198,9 +207,6 @@ export function pitch() {
   }
   g.dispose();
   group.add(ball);
-  const light = new T.PointLight(0xfff1ca, 13, 10);
-  light.position.set(-2, 5, 3);
-  group.add(light);
   let vx = 0,
     vy = 0,
     elapsed = 0,
@@ -218,14 +224,7 @@ export function pitch() {
   function kick(direction: number) {
     if (delta < 0.18) return;
     kicker = Math.abs(b.x) < 1.13 ? 0 : Math.sign(b.x);
-    const destination =
-      Math.abs(direction * 2.43 - b.x) < 0.86
-        ? kicker
-          ? 0
-          : vx > 0
-            ? -1
-            : 1
-        : direction;
+    const destination = direction;
     const duration = Math.min(
       0.94 + Math.abs(destination * 2.43 - b.x) * 0.055,
       Math.sqrt((2 * Math.max(0.01, 3.47 - b.y)) / 10.2) + 0.71,
@@ -277,6 +276,7 @@ export function pitch() {
     group,
     update,
     kick,
+    aim,
     ball: b,
     pulse: (side: number) =>
       side === kicker ? Math.sin(Math.PI * Math.min(1, delta / 0.42)) : 0,

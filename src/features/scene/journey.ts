@@ -66,6 +66,13 @@ export function journey(
     key,
     new T.HemisphereLight(0xe6bfff, 0x552299, 1.16),
   );
+  // Keep the shader light counts stable across the portal.
+  const iceLights = ice.children
+    .filter((child): child is T.Light => child instanceof T.Light)
+    .map((light) => {
+      scene.add(light);
+      return { light, intensity: light.intensity };
+    });
   const fog = new T.FogExp2(0x451489, 0.029);
   const meadowFog = new T.FogExp2(0x7545bc, 0.026);
   const clearFog = new T.FogExp2(0x451489, 0);
@@ -112,17 +119,37 @@ export function journey(
     y = 0,
     mx = 0,
     my = 0;
+  let pointerX = 0.5,
+    left = 0.35,
+    right = 0.65;
+  function receiver() {
+    return pointerX < left ? -1 : pointerX > right ? 1 : 0;
+  }
   function move(e: PointerEvent) {
+    pointerX = e.clientX / innerWidth;
     mx = e.clientX / innerWidth - 0.5;
     my = e.clientY / innerHeight - 0.5;
   }
   function react(e: MouseEvent) {
     if (root.dataset.chapter === "1") {
-      const r = target.getBoundingClientRect();
-      const u = e.detail ? (e.clientX - r.left) / r.width : 0.5;
-      actors.direct(u < 0.38 ? -1 : u > 0.62 ? 1 : 0);
+      if (e.detail) pointerX = e.clientX / innerWidth;
+      actors.direct(receiver());
     } else age = 0;
   }
+  function choose(e: KeyboardEvent) {
+    if (
+      root.dataset.chapter !== "1" ||
+      !["ArrowLeft", "ArrowRight"].includes(e.key)
+    )
+      return;
+    e.preventDefault();
+    pointerX = T.MathUtils.clamp(
+      0.5 + 0.5 * (receiver() + (e.key === "ArrowLeft" ? -1 : 1)),
+      0,
+      1,
+    );
+  }
+  target.addEventListener("keydown", choose);
   target.addEventListener("click", react);
   window.addEventListener("pointermove", move);
   const smooth = T.MathUtils.smootherstep;
@@ -176,7 +203,7 @@ export function journey(
     const close = mobile
       ? Math.max(10.9, 4.96 / aspect)
       : Math.max(6.6, 8.4 / aspect);
-    const wide = Math.max(8.6, 12.23 / aspect);
+    const wide = Math.max(9.85, 12.23 / aspect);
     const explain = 1 - smooth(Math.abs(p - 2), 0.1, 0.7);
     const radius =
       T.MathUtils.lerp(close, wide, friends) +
@@ -205,6 +232,8 @@ export function journey(
     );
     camera.updateMatrixWorld();
     ice.visible = !outer;
+    for (const { light, intensity } of iceLights)
+      light.intensity = outer ? 0 : intensity;
     ice.matrixWorldAutoUpdate = !outer;
     scene.fog = outer ? clearFog : fog;
     sky.position.copy(camera.position);
@@ -250,6 +279,22 @@ export function journey(
       .add(actors.group.position)
       .project(camera);
     if (root.dataset.chapter === "1") {
+      // Split the pitch halfway between projected players on any aspect ratio.
+      const center = projected.x;
+      left =
+        0.5 +
+        0.25 *
+          (center +
+            projected.set(-2.46, focus - 0.5, z + 0.26).project(camera).x);
+      right =
+        0.5 +
+        0.25 *
+          (center +
+            projected.set(2.46, focus - 0.5, z + 0.26).project(camera).x);
+      const side = receiver();
+      actors.aim(side);
+      const name = side < 0 ? "Piko" : side > 0 ? "Zumi" : "Deki";
+      if (root.dataset.receiver !== name) root.dataset.receiver = name;
       if (previousSize) {
         lastTransform = "";
         previousSize = 0;
@@ -285,6 +330,7 @@ export function journey(
     if ("cancelIdleCallback" in window) window.cancelIdleCallback(idle);
     else clearTimeout(idle);
     observer.disconnect();
+    target.removeEventListener("keydown", choose);
     target.removeEventListener("click", react);
     window.removeEventListener("pointermove", move);
     target.style.removeProperty("width");

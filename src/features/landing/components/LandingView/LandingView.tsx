@@ -25,7 +25,7 @@ export type LandingViewProps = {
   onOpenPassport: () => void;
 };
 const chapters = ["inicio", "dekis", "como-funciona", "unete", "papas"];
-const titles = ["Inicio", "Los Deki", "Cómo funciona", "Únete", "Familias"];
+const titles = ["Inicio", "Los Dekis", "Cómo funciona", "Únete", "Familias"];
 const prompts = [
   "Toca a Deki",
   "Pasar el balón",
@@ -168,6 +168,13 @@ export function LandingView({
       dispose?.();
     };
   }, []);
+  function aimStatic(x: number) {
+    if (chapter !== 1 || !ref.current?.hidden) return;
+    const main = ref.current.closest("main");
+    const u = x / innerWidth;
+    if (main)
+      main.dataset.receiver = u < 0.36 ? "Piko" : u > 0.64 ? "Zumi" : "Deki";
+  }
   const response = tap ? replies[chapter] : prompts[chapter];
   return (
     <>
@@ -181,7 +188,10 @@ export function LandingView({
         <div className={s.sky} aria-hidden>
           <canvas ref={ref} />
 
-          <div className={s.still} data-reaction={tap ? 0 : -1}>
+          <div
+            className={s.still}
+            data-reaction={tap && chapter !== 1 ? 0 : -1}
+          >
             <i />
             <i />
             <i />
@@ -242,6 +252,8 @@ export function LandingView({
           className={s.touch}
           ref={target}
           aria-label={prompts[chapter]}
+          onPointerMove={(event) => aimStatic(event.clientX)}
+          onPointerDown={(event) => aimStatic(event.clientX)}
           onClick={() => {
             setTap((n) => n + 1);
             setMenu(false);
@@ -274,11 +286,27 @@ export function LandingView({
               dónde vas a llegar?
             </p>
             <a className={s.next} href="#dekis">
-              Conoce a los Deki <span>↓</span>
+              Conoce a los Dekis <span>↓</span>
             </a>
           </div>
         </section>
-        <section id="dekis" className={s.pitch} aria-label="Los Deki" />
+        <section id="dekis" className={s.pitch} aria-labelledby="dekis-title">
+          <div className={s.intro}>
+            <h2 id="dekis-title">
+              Conoce a los <em>Dekis</em>
+            </h2>
+            <p>Piko, Deki y Zumi te acompañan en cada aventura.</p>
+          </div>
+          <div className={s.aim}>
+            <span>Piko</span>
+            <span>Deki</span>
+            <span>Zumi</span>
+            <p>
+              <b>Apunta y haz clic</b>
+              <strong>Toca a un Deki</strong> para pasar el balón
+            </p>
+          </div>
+        </section>
         <HowItWorksSection />
         <JoinSection
           experiences={experiences}

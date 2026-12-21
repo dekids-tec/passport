@@ -32,8 +32,8 @@ export function cast() {
     host = createDeki();
   group.add(host.body);
   function prepare() {
-    const piko = companion(true),
-      zumi = companion(false),
+    const piko = companion("water"),
+      zumi = companion("mist"),
       field = pitch();
     group.add(piko.root, zumi.root, field.group);
     field.group.visible = piko.root.visible = zumi.root.visible = false;
@@ -101,7 +101,9 @@ export function cast() {
   group.add(heart);
   const light = new T.PointLight(0x98ffff, 7, 6);
   light.position.set(1, 2, 3);
-  group.add(light);
+  // The field is loaded later. Keep its light in the same shader variant.
+  const fieldLight = new T.PointLight(0xfff1ca, 0, 10);
+  group.add(light, fieldLight);
   const smooth = T.MathUtils.smootherstep;
   function update(
     t: number,
@@ -145,12 +147,14 @@ export function cast() {
       1 - 0.74 * play - 0.68 * home + tap * 0.5,
       home > 0.7 && tap > 0.6,
     );
+    fieldLight.intensity = play > 0.01 ? 13 : 0;
     if (play > 0.01) warm();
     if (team) {
       const { field, piko, zumi } = team;
       field.update(dt, play > 0.01);
       if (play > 0.01) {
         field.group.position.y = floor - 6 * (1 - play);
+        fieldLight.position.set(-2, field.group.position.y + 5, 3);
         const ball = field.ball;
         const kick = field.pulse(0);
         const blend = T.MathUtils.lerp;
@@ -209,6 +213,7 @@ export function cast() {
     host: host.body,
     update,
     warm,
+    aim: (side: number) => team?.field.aim(side),
     direct: (side: number) => team?.field.kick(side),
     dispose: folio.dispose,
   };

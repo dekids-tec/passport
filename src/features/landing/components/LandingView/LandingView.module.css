@@ -885,3 +885,110 @@
     backdrop-filter: none;
   }
 }
+
+.main section.pitch > div {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+.main .pitch .intro {
+  top: max(95px, 15dvh);
+}
+.main section.pitch h2 {
+  font-size: min(7.8vw, 8.2dvh);
+  margin: 0;
+}
+.main .pitch p {
+  margin: 1.6dvh auto 0;
+  max-width: min(90vw, 32em);
+  font-size: clamp(15px, 2.3dvh, 21px);
+  text-wrap: balance;
+}
+.main .pitch .aim {
+  top: min(77dvh, calc(56dvh + 15vw));
+  font:
+    700 clamp(15px, 2.4dvh, 22px) OrbitDK,
+    system-ui;
+  text-shadow: 0 2px 8px #082331;
+}
+.aim span {
+  display: inline-block;
+  width: min(27vw, 35dvh);
+  transition:
+    color 0.16s,
+    transform 0.16s;
+}
+.main[data-receiver="Piko"] .aim span:first-child,
+.main[data-receiver="Deki"] .aim span:nth-child(2),
+.main[data-receiver="Zumi"] .aim span:nth-child(3) {
+  color: var(--lime);
+  transform: scale(1.14);
+}
+.main .aim p {
+  font-size: clamp(14px, 2dvh, 18px);
+  font-weight: 400;
+  margin-top: 1.4dvh;
+}
+.aim strong {
+  display: none;
+}
+@media (pointer: coarse) {
+  .aim b {
+    display: none;
+  }
+  .aim strong {
+    display: inline;
+  }
+}
+@media (max-height: 610px) {
+  .main .pitch .intro {
+    top: 18dvh;
+  }
+  .main .pitch .intro p {
+    display: none;
+  }
+  .main .aim p {
+    margin-top: 1dvh;
+  }
+}
+
+.main[data-chapter="1"] .still i:is(:nth-child(2), :nth-child(3)) {
+  width: min(24vw, 27vh);
+  filter: none;
+  border-radius: 65% 35% 56% 44% / 73% 62% 38% 27%;
+  background:
+    radial-gradient(circle at 35% 55%, #150b36 6%, transparent 7%),
+    radial-gradient(circle at 65% 55%, #150b36 6%, transparent 7%),
+    linear-gradient(
+      192deg,
+      var(--accent) 10%,
+      #ad7dff 40%,
+      var(--violet-soft) 83%
+    );
+}
+.main[data-chapter="1"] .still i:nth-child(3) {
+  border-radius: 46% 54% 39% 61% / 53% 41% 59% 47%;
+  background:
+    radial-gradient(circle at 35% 55%, #150b36 6%, transparent 7%),
+    radial-gradient(circle at 65% 55%, #150b36 6%, transparent 7%),
+    radial-gradient(ellipse at 48% 20%, #ffd1bc, #fa90d9 50%, #9224ee);
+  box-shadow: 0 0 24px #ff9aebaa;
+}
+.main[data-chapter="1"][data-receiver="Piko"] .still b {
+  left: 21%;
+}
+.main[data-chapter="1"][data-receiver="Zumi"] .still b {
+  left: 79%;
+}
+.main[data-chapter="1"] .still b {
+  transform: translate(-50%, -50%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .main .pitch .aim {
+    top: calc(55dvh + 21vw);
+  }
+  .main .aim p {
+    margin-top: 3dvh;
+  }
+}
